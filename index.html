@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <main class="weather-app">
+            <header class="app-header">
+                <h1 class="app-title">Weather App</h1>
+                <p class="app-subtitle">Get real-time weather information for any city</p>
+            </header>
+
+            <section class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        class="form-control search-input" 
+                        placeholder="Enter city name..."
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="btn btn--primary search-btn">
+                        <span class="search-text">Search</span>
+                        <div class="loading-spinner hidden"></div>
+                    </button>
+                </div>
+            </section>
+
+            <section class="weather-display">
+                <div id="loadingIndicator" class="loading-card hidden">
+                    <div class="loading-spinner"></div>
+                    <p>Loading weather data...</p>
+                </div>
+
+                <div id="errorMessage" class="error-card hidden">
+                    <div class="error-icon">⚠️</div>
+                    <h3>City not found</h3>
+                    <p>Please check the city name and try again.</p>
+                </div>
+
+                <div id="weatherCard" class="weather-card hidden">
+                    <div class="weather-header">
+                        <div class="location-info">
+                            <h2 id="cityName" class="city-name"></h2>
+                            <p id="countryName" class="country-name"></p>
+                        </div>
+                        <div class="weather-icon-container">
+                            <img id="weatherIcon" class="weather-icon" src="" alt="Weather Icon">
+                        </div>
+                    </div>
+
+                    <div class="weather-main">
+                        <div class="temperature-display">
+                            <span id="temperature" class="temperature"></span>
+                            <span class="temperature-unit">°C</span>
+                        </div>
+                        <p id="weatherDescription" class="weather-description"></p>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Feels like</span>
+                            <span id="feelsLike" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Wind Speed</span>
+                            <span id="windSpeed" class="detail-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
